@@ -1,4 +1,5 @@
 # Maps
+[Hash Tables and Hash Functions](https://www.youtube.com/watch?v=KyUTuwz_b7Q)
 ## Shortly (from Codecademy)
 Hash map: A key-value store that uses an array and a hashing function to save and retrieve values.
 Key: The identifier given to a value for later retrieval.
