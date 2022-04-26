@@ -1,24 +1,148 @@
 # Maps
 [Hash Tables and Hash Functions](https://www.youtube.com/watch?v=KyUTuwz_b7Q)
-## Shortly (from Codecademy)
+### Shortly about Hash Maps(from Codecademy)
 Hash map: A key-value store that uses an array and a hashing function to save and retrieve values.
 Key: The identifier given to a value for later retrieval.
 Hash function: A function that takes some input and returns a number.
 Compression function: A function that transforms its inputs into some smaller range of possible outputs.
 
-Recipe for saving to a hash table:
+### Recipe for saving to a hash table:
 - Take the key and plug it into the hash function, getting the hash code.
 - Modulo that hash code by the length of the underlying array, getting an array index.
 - Check if the array at that index is empty, if so, save the value (and the key) there.
 - If the array is full at that index continue to the next possible position depending on your collision strategy.
 
-Recipe for retrieving from a hash table:
+### Recipe for retrieving from a hash table:
 - Take the key and plug it into the hash function, getting the hash code.
 - Modulo that hash code by the length of the underlying array, getting an array index.
 - Check if the array at that index has contents, if so, check the key saved there.
 - If the key matches the one you're looking for, return the value.
 - If the keys don't match, continue to the next position depending on your collision strategy.
 
+## Intro to Hash Maps
+Hash maps are data structures that serve as efficient key-value stores. They are capable of assigning and retrieving data in the fastest way possible. This is because the underlying data structure that hash maps use is an array.
+
+A value is stored at an array index determined by plugging the key into a hash function. Because we always know exactly where to find values in a hash map, we have constant access to any of the values it contains.
+
+This quick access to values makes a hash map a good choice of data structure whenever we need to store a lot of values but need fast look-up time.
+
+``` javascript
+const LinkedList = require('./LinkedList');
+const Node = require('./Node');
+class HashMap {
+  constructor(size = 0) {
+    this.hashmap = new Array(size)
+      .fill(null)
+      .map(() => new LinkedList());
+  }
+
+  hash(key) {
+    let hashCode = 0;
+    for (let i = 0; i < key.length; i++) {
+      hashCode += hashCode + key.charCodeAt(i);
+    }
+    return hashCode % this.hashmap.length;
+  }
+
+  assign(key, value) {
+    const arrayIndex = this.hash(key);
+    const linkedList = this.hashmap[arrayIndex];
+    if (linkedList.head === null) {
+      linkedList.addToHead({ key, value });
+      return;
+    }
+    let current = linkedList.head;
+    while (current) {
+      if (current.data.key === key) {
+        current.data = { key, value };
+      }
+      if (!current.next) {
+        current.next = new Node({ key, value });
+        break;
+      }
+      current = current.next;
+    }
+  }
+
+  retrieve(key) {
+    const arrayIndex = this.hash(key);
+   let current = this.hashmap[arrayIndex].head;
+
+   while(current) {
+     if(current.data.key === key) {
+       return current.data.value;
+     }
+
+     current = current.next;
+   }
+
+   return null;
+  }
+}
+
+module.exports = HashMap;const LinkedList = require('./LinkedList');
+const Node = require('./Node');
+class HashMap {
+  constructor(size = 0) {
+    this.hashmap = new Array(size)
+      .fill(null)
+      .map(() => new LinkedList());
+  }
+
+  hash(key) {
+    let hashCode = 0;
+    for (let i = 0; i < key.length; i++) {
+      hashCode += hashCode + key.charCodeAt(i);
+    }
+    return hashCode % this.hashmap.length;
+  }
+
+  assign(key, value) {
+    const arrayIndex = this.hash(key);
+    const linkedList = this.hashmap[arrayIndex];
+    console.log(`Storing ${value} at index ${arrayIndex}`);
+    if (linkedList.head === null) {
+      linkedList.addToHead({ key, value });
+      return;
+    }
+    let current = linkedList.head;
+    while (current) {
+      if (current.data.key === key) {
+        current.data = { key, value };
+      }
+      if (!current.next) {
+        current.next = new Node({ key, value });
+        break;
+      }
+      current = current.next;
+    }
+  }
+
+  retrieve(key) {
+    const arrayIndex = this.hash(key);
+    let current = this.hashmap[arrayIndex].head;
+    while (current) {
+      if (current.data.key === key) {
+        console.log(`\nRetrieving ${current.data.value} from index ${arrayIndex}`);
+        return current.data.value;
+      }
+      current = current.next;
+    }
+    return null;
+  }
+}
+
+module.exports = HashMap;
+
+const birdCensus = new HashMap(16);
+birdCensus.assign('mandarin duck', 'Central Park Pond');
+birdCensus.assign('monk parakeet', 'Brooklyn College');
+birdCensus.assign('horned owl', 'Pelham Bay Park');
+
+console.log(birdCensus.retrieve('mandarin duck'));
+console.log(birdCensus.retrieve('monk parakeet'));
+console.log(birdCensus.retrieve('horned owl'));
+```
 ## Long read (from Codecademy)
 Being a map means relating two pieces of information, but a map also has one further requirement.
  
