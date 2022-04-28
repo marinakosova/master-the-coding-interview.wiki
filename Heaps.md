@@ -111,3 +111,6 @@ for (let i=0; i < 6; i++) {
   console.log('Heapified', minHeap.heap);
 }
 ```
+When adding elements, we use .bubbleUp() to compare the new element with its parent, making swaps if it violates the heap condition: children must be greater than their parents.
+
+When removing the minimum element, we swap it with the last element in the heap. Then we use .heapify() to compare the new root with its children, swapping with the smaller child if necessary.
