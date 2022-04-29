@@ -48,4 +48,15 @@ const iterativeFactorial = (n) => {
   }
   return result;
 }
+
+// Recursive sum
+const recursiveSum = (n) => {
+  if (n === 1) {
+    return 1;
+  }
+  
+  if (n > 0){
+    return recursiveSum(n - 1) + n;
+  }
+}
 ```
