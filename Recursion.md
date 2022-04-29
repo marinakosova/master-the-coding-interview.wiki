@@ -30,3 +30,22 @@ In a recursive function, the “counting variable” equivalent is the argument 
 Analyzing the Big O runtime of a recursive function is very similar to analyzing an iterative function. Substitute iterations of a loop with recursive calls.
 
 For example, if we loop through once for each element printing the value, we have a O(N) or linear runtime. Similarly, if we have a single recursive call for each element in the original function call, we have a O(N) or linear runtime.
+
+``` javascript
+const recursiveFactorial = (n) => {
+  if (n === 0) {
+    return 1;
+  } else if (n > 0) {
+    return n * recursiveFactorial(n - 1);
+  }
+}
+
+const iterativeFactorial = (n) => {
+  result = 1;
+  while(n > 0) {
+    result *= n;
+    n -= 1;
+  }
+  return result;
+}
+```
