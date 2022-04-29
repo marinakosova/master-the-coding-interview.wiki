@@ -59,4 +59,15 @@ const recursiveSum = (n) => {
     return recursiveSum(n - 1) + n;
   }
 }
+
+// findNodeRecursively() method, so it returns the correct node when found, or null if not found
+findNodeRecursively(data, currentNode = this.head) {
+    if (currentNode === null) {
+      return null;
+    } else if (currentNode.data === data) {
+      return currentNode;
+    } else {
+      return this.findNodeRecursively(data, currentNode.next);
+    }
+  }
 ```
